@@ -3,11 +3,11 @@
 -- Create a user command to clean all lazy plugins before updating
 vim.api.nvim_create_user_command("LazyCleanPlugins", function()
   local lazy_root = vim.fn.stdpath("data") .. "/lazy"
-  local handle = vim.loop.fs_scandir(lazy_root)
+  local handle = vim.uv.fs_scandir(lazy_root)
 
   if handle then
     while true do
-      local name, type = vim.loop.fs_scandir_next(handle)
+      local name, type = vim.uv.fs_scandir_next(handle)
       if not name then break end
 
       if type == "directory" then
