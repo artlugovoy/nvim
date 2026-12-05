@@ -4,7 +4,6 @@ return {
     "nvim-neotest/nvim-nio",
     "olimorris/neotest-rspec",
     "nvim-lua/plenary.nvim",
-    "antoinemadec/FixCursorHold.nvim"
   },
   keys = {
     { '<leader>rn', function() require("neotest").run.run() end, desc = "Run nearest test" },
@@ -18,7 +17,7 @@ return {
       adapters = {
         require("neotest-rspec")({
           rspec_cmd = function()
-            return vim.tbl_flatten({ "bundle", "exec", "rspec" })
+            return { "bundle", "exec", "rspec" }
           end
         })
       }
