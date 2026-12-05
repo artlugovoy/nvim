@@ -7,7 +7,10 @@ return {
   },
   config = function()
     require("mason").setup()
-    require("mason-lspconfig").setup()
+    require("mason-lspconfig").setup({
+      -- ruby_lsp already runs rubocop through the project bundle
+      automatic_enable = { exclude = { "rubocop" } },
+    })
 
     -- Add custom LSP server configs here if needed
     -- Example:
