@@ -17,6 +17,7 @@ vim.o.smartindent = true
 vim.o.wildmode = 'list:longest'
 vim.o.visualbell = true
 vim.o.laststatus = 3
+vim.o.showmode = false
 vim.o.number = true
 vim.o.relativenumber = true
 vim.o.undofile = true

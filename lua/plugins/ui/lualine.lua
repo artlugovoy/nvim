@@ -11,6 +11,14 @@ return {
         component_separators = '|',
         section_separators = '',
       },
+      sections = {
+        lualine_x = {
+          { require('minuet.lualine'), display_name = 'provider' },
+          'encoding',
+          'fileformat',
+          'filetype',
+        },
+      },
     }
   end,
 }
