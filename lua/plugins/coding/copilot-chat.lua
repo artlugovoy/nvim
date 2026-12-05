@@ -8,17 +8,14 @@ return {
     "CopilotChat",
     "CopilotChatOpen",
     "CopilotChatToggle",
+    "CopilotChatModels",
   },
   keys = {
-    { '<Leader>s', mode = { 'n', 'i' }, desc = "CopilotChat submit prompt" },
+    { '<leader>cp', '<cmd>CopilotChatToggle<cr>', mode = { 'n', 'v' }, desc = "Toggle CopilotChat" },
   },
   opts = {
     mappings = {
       submit_prompt = { normal = '<Leader>s', insert = '<C-s>' },
-      show_diff = { full_diff = true }
     },
-    model = "gpt-4o",
-    enable_chat_window = true,
-    enable_chat_history = true,
   },
 }
