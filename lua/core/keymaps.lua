@@ -1,70 +1,52 @@
--- Map escape to jk
-vim.keymap.set("i", "jk", "<Esc>")
+local map = vim.keymap.set
+
+map("i", "jk", "<Esc>")
 
 -- Save and exit
-vim.keymap.set("n", "<leader>q", ":wqa!<CR>")
-vim.keymap.set("n", "<leader>sq", ":q<CR>")
-vim.keymap.set("n", "<leader>w", ":w!<CR>")
-vim.keymap.set("n", "<leader><Esc>", ":q!<CR>")
+map("n", "<leader>q", "<cmd>wqa!<cr>", { desc = "Save all and quit" })
+map("n", "<leader>sq", "<cmd>q<cr>", { desc = "Close window" })
+map("n", "<leader>w", "<cmd>w!<cr>", { desc = "Save" })
+map("n", "<leader><Esc>", "<cmd>q!<cr>", { desc = "Quit without saving" })
 
--- Splits navigation
-vim.keymap.set("n", "<leader>vv", "<C-w><C-W>")
-vim.keymap.set("n", "<leader>sh", "<C-w>h")
-vim.keymap.set("n", "<leader>sj", "<C-w>j")
-vim.keymap.set("n", "<leader>sk", "<C-w>k")
-vim.keymap.set("n", "<leader>sl", "<C-w>l")
+-- Splits
+map("n", "<leader>vv", "<C-w><C-w>", { desc = "Next split" })
+map("n", "<leader>sh", "<C-w>h", { desc = "Split left" })
+map("n", "<leader>sj", "<C-w>j", { desc = "Split below" })
+map("n", "<leader>sk", "<C-w>k", { desc = "Split above" })
+map("n", "<leader>sl", "<C-w>l", { desc = "Split right" })
+map("n", "<leader>ll", "<cmd>vsplit<cr>", { desc = "Vertical split" })
 
--- Vertical split
-vim.keymap.set("n", "<leader>ll", ":vs<CR>")
+map("n", "<leader><leader>", "<C-^>", { desc = "Alternate buffer" })
 
+-- Config
+map("n", "<leader>ve", "<cmd>vsplit $MYVIMRC<cr>", { desc = "Edit init.lua" })
+map("n", "<leader>ss", "<cmd>source<cr>", { desc = "Source current file" })
 
--- Switch between last two buffers
-vim.keymap.set('n', '<leader><leader>', '<c-^>')
+map("n", "<leader>e", ":edit <C-R>=expand('%:h').'/'<CR>", { desc = "Edit file in current dir" })
 
--- Edit configuration init.lua bindings
-vim.keymap.set('n', '<leader>ev', ':vsplit $MYVIMRC<cr>')
--- Source configuration file
-vim.keymap.set('n', '<leader>ss', ':so<CR>')
+map("n", "<F6>", "<cmd>set relativenumber!<cr>", { desc = "Toggle relative numbers" })
 
--- Mappings for file manipulation
-vim.keymap.set('n', '<leader>e', ":edit <C-R>=expand(\'%:h\').\'/\'<CR>")
+map("n", "<leader><space>", "<cmd>nohlsearch<cr>", { desc = "Clear search highlight" })
 
--- Enable/disable relative line numbers
-vim.keymap.set("n", "<F6>", ":set norelativenumber<CR>")
-vim.keymap.set("n", "<F7>", ":set relativenumber<CR>")
+-- System clipboard
+map({ "n", "v" }, "<leader>y", '"+y', { desc = "Yank to clipboard" })
+map("n", "<leader>Y", '"+yg_', { desc = "Yank to end of line to clipboard" })
+map({ "n", "v" }, "<leader>p", '"+p', { desc = "Paste from clipboard" })
+map({ "n", "v" }, "<leader>P", '"+P', { desc = "Paste from clipboard before" })
 
--- Search mappings
-vim.keymap.set('n', '<leader><space>', ':noh<cr>')
+map("n", "J", "mzJ`z", { desc = "Join lines, keep cursor" })
 
-
--- Copy/Paste system buffer
-vim.keymap.set('n', '<leader>y', '"+y')
-vim.keymap.set('n', '<leader>Y', '"+yg_')
-vim.keymap.set('v', '<leader>y', '"+y')
-
-vim.keymap.set('n', '<leader>p', '"+p')
-vim.keymap.set('n', '<leader>P', '"+P')
-vim.keymap.set('v', '<leader>p', '"+p')
-vim.keymap.set('v', '<leader>P', '"+P')
-
--- Other
-vim.keymap.set('n', 'J', 'mzJ`z')
-
--- Diagnostic toggles
-vim.keymap.set('n', '<leader>tt', function()
-  vim.diagnostic.config({ virtual_text = true })
-end, { desc = "Enable virtual text" })
-
-vim.keymap.set('n', '<leader>tr', function()
-  vim.diagnostic.config({ virtual_text = false })
-end, { desc = "Disable virtual text" })
+map("n", "<leader>tt", function()
+  local enabled = vim.diagnostic.config().virtual_text
+  vim.diagnostic.config({ virtual_text = not enabled })
+end, { desc = "Toggle diagnostic virtual text" })
 
 -- Comments (built-in gc)
-vim.keymap.set('n', '<leader>cc', 'gcc', { remap = true, desc = "Toggle line comment" })
-vim.keymap.set('x', '<leader>cc', 'gc', { remap = true, desc = "Toggle line comment" })
+map("n", "<leader>cc", "gcc", { remap = true, desc = "Toggle line comment" })
+map("x", "<leader>cc", "gc", { remap = true, desc = "Toggle line comment" })
 
 -- Undo tree (built-in, loaded on first use)
-vim.keymap.set('n', '<leader>u', function()
-  vim.cmd.packadd('nvim.undotree')
-  require('undotree').open()
+map("n", "<leader>u", function()
+  vim.cmd.packadd("nvim.undotree")
+  require("undotree").open()
 end, { desc = "Toggle UndoTree" })

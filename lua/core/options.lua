@@ -43,7 +43,7 @@ vim.o.textwidth = 100
 vim.o.formatoptions = 'n'
 
 -- Search
-vim.o.hlsearch = false
+vim.o.hlsearch = true
 vim.o.incsearch = true
 
 vim.o.updatetime = 50
