@@ -17,9 +17,6 @@ vim.keymap.set("n", "<leader>sl", "<C-w>l")
 -- Vertical split
 vim.keymap.set("n", "<leader>ll", ":vs<CR>")
 
--- Buffers
-vim.keymap.set("n", "<leader>d", ":bd<CR>")
-vim.keymap.set("n", "<leader>D", ":bufdo bd<CR>")
 
 -- Switch between last two buffers
 vim.keymap.set('n', '<leader><leader>', '<c-^>')

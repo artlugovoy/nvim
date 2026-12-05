@@ -11,6 +11,12 @@ return {
     { '<leader>gg', '<cmd>Telescope live_grep<cr>', desc = "Live grep" },
     { '<leader>bb', '<cmd>Telescope buffers<cr>', desc = "Buffers" },
   },
+  init = function()
+    vim.ui.select = function(...)
+      require('telescope')
+      return vim.ui.select(...)
+    end
+  end,
   config = function()
     local telescope = require('telescope')
     local actions = require('telescope.actions')
