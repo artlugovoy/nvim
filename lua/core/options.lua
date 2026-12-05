@@ -5,26 +5,18 @@ vim.g.maplocalleader = ","
 -- General options
 vim.o.timeoutlen = 400
 vim.o.foldenable = false
-vim.o.encoding = "utf-8"
 vim.o.swapfile = false
 vim.o.writebackup = false
 vim.o.backup = false
-vim.o.autoread = true
 
 -- UI configuration
 vim.o.title = true
 vim.o.cursorline = true
 vim.o.scrolloff = 5
-vim.o.autoindent = true
 vim.o.smartindent = true
-vim.o.showmode = true
-vim.o.showcmd = true
-vim.o.wildmenu = true
 vim.o.wildmode = 'list:longest'
 vim.o.visualbell = true
-vim.o.ruler = true
-vim.o.backspace = 'indent,eol,start'
-vim.o.laststatus = 2
+vim.o.laststatus = 3
 vim.o.number = true
 vim.o.relativenumber = true
 vim.o.undofile = true
@@ -42,11 +34,7 @@ vim.o.wrap = false
 vim.o.textwidth = 100
 vim.o.formatoptions = 'n'
 
--- Search
-vim.o.hlsearch = true
-vim.o.incsearch = true
-
-vim.o.updatetime = 50
+vim.o.updatetime = 250
 
 -- Theme options (if applicable to some plugins)
 vim.o.background = "dark"
