@@ -5,8 +5,7 @@ return {
   dependencies = {
     'rafamadriz/friendly-snippets',
     'kitagry/vs-snippets',
-    'zbirenbaum/copilot.lua',
-    'fang2hou/blink-copilot',
+    'milanglacier/minuet-ai.nvim',
   },
   config = function()
     local utils = require('utils')
@@ -31,6 +30,7 @@ return {
         ['<C-e>'] = { 'hide', 'fallback' },
         ['<CR>'] = { 'accept', 'fallback' },
         ['<C-y>'] = { 'accept', 'fallback' },
+        ['<A-y>'] = require('minuet').make_blink_map(),
       },
 
       appearance = {
@@ -38,7 +38,7 @@ return {
       },
 
       sources = {
-        default = { 'lsp', 'path', 'snippets', 'buffer', 'copilot' },
+        default = { 'lsp', 'path', 'snippets', 'buffer' },
         providers = {
           snippets = {
             opts = {
@@ -48,11 +48,12 @@ return {
               },
             },
           },
-          copilot = {
-            name = "copilot",
-            module = "blink-copilot",
+          minuet = {
+            name = "Bonsai",
+            module = "minuet.blink",
             score_offset = 100,
             async = true,
+            timeout_ms = 6000,
           },
         },
       },
