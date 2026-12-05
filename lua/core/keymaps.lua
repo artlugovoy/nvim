@@ -50,3 +50,5 @@ map("n", "<leader>u", function()
   vim.cmd.packadd("nvim.undotree")
   require("undotree").open()
 end, { desc = "Toggle UndoTree" })
+
+map({ "n", "x" }, "<leader>F", function() vim.lsp.buf.format({ async = true }) end, { desc = "Format (LSP)" })
