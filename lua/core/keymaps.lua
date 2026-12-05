@@ -36,8 +36,6 @@ vim.keymap.set("n", "<F7>", ":set relativenumber<CR>")
 -- Search mappings
 vim.keymap.set('n', '<leader><space>', ':noh<cr>')
 
--- Global search (using CtrlSF)
-vim.keymap.set('n', '<leader>a', ':CtrlSF ')
 
 -- Copy/Paste system buffer
 vim.keymap.set('n', '<leader>y', '"+y')
