@@ -29,8 +29,7 @@ return {
         ['<C-Space>'] = { 'show', 'show_documentation', 'hide_documentation' },
         ['<C-e>'] = { 'hide', 'fallback' },
         ['<CR>'] = { 'accept', 'fallback' },
-        ['<C-y>'] = { 'accept', 'fallback' },
-        ['<A-y>'] = require('minuet').make_blink_map(),
+        ['<C-y>'] = require('minuet').make_blink_map(),
       },
 
       appearance = {
