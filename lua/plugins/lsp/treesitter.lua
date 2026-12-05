@@ -1,20 +1,17 @@
 return {
   'nvim-treesitter/nvim-treesitter',
-  event = { "BufReadPost", "BufNewFile" },
+  branch = 'main',
+  lazy = false,
   build = ':TSUpdate',
-  init = function()
-    vim.g.plugin_update_notifications = 0
-  end,
-  opts = {
-    ensure_installed = {
+  config = function()
+    require('nvim-treesitter').install({
       "lua", "vim", "vimdoc", "query",
       "ruby", "go", "markdown", "markdown_inline"
-    },
-    sync_install = false,
-    auto_install = true,
-    highlight = { enable = true },
-  },
-  config = function(_, opts)
-    require('nvim-treesitter').setup(opts)
+    })
+
+    vim.api.nvim_create_autocmd('FileType', {
+      group = vim.api.nvim_create_augroup('TreesitterStart', { clear = true }),
+      callback = function(ev) pcall(vim.treesitter.start, ev.buf) end,
+    })
   end
 }
