@@ -63,3 +63,7 @@ end, { desc = "Enable virtual text" })
 vim.keymap.set('n', '<leader>tr', function()
   vim.diagnostic.config({ virtual_text = false })
 end, { desc = "Disable virtual text" })
+
+-- Comments (built-in gc)
+vim.keymap.set('n', '<leader>cc', 'gcc', { remap = true, desc = "Toggle line comment" })
+vim.keymap.set('x', '<leader>cc', 'gc', { remap = true, desc = "Toggle line comment" })
