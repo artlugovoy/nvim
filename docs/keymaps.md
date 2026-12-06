@@ -6,6 +6,23 @@ spec under `lua/plugins/`.
 
 Modes: **n** normal, **x** visual, **i** insert.
 
+## Start screen
+
+Single keys on the dashboard shown when Neovim starts without a file.
+
+| Key | Action |
+| --- | --- |
+| `f` / `g` / `r` | Find file / find text / recent files |
+| `n` | New file |
+| `e` | File explorer |
+| `G` | lazygit |
+| `a` | CopilotChat with the local Bonsai model selected |
+| `c` | Find a file in the Neovim config |
+| `L` / `M` | Lazy / Mason |
+| `q` | Quit |
+| `1`–`6` | Open a recent file |
+| `7`–`9`, `0`, `b` | Open a recent project |
+
 ## Files, buffers and windows
 
 | Key | Mode | Action | Defined in |

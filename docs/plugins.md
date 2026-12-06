@@ -65,7 +65,7 @@ snacks.nvim modules in use:
 
 | Module | Purpose |
 | --- | --- |
-| [dashboard](https://github.com/folke/snacks.nvim/blob/main/docs/dashboard.md) | Start screen with shortcuts and recent files in the current directory |
+| [dashboard](https://github.com/folke/snacks.nvim/blob/main/docs/dashboard.md) | Start screen: shortcuts on the left; recent files in this folder, projects and git status on the right (stacked in narrow windows) |
 | [input](https://github.com/folke/snacks.nvim/blob/main/docs/input.md) | Nicer `vim.ui.input` (rename prompts and similar) |
 | [explorer](https://github.com/folke/snacks.nvim/blob/main/docs/explorer.md) | File tree with git status and diagnostics |
 | [bufdelete](https://github.com/folke/snacks.nvim/blob/main/docs/bufdelete.md) | Delete buffers without closing windows |

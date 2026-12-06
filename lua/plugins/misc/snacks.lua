@@ -4,11 +4,67 @@ return {
   priority = 1000,
   opts = {
     dashboard = {
+      preset = {
+        keys = {
+          { icon = " ", key = "f", desc = "Find File", action = ":lua Snacks.dashboard.pick('files')" },
+          { icon = " ", key = "g", desc = "Find Text", action = ":lua Snacks.dashboard.pick('live_grep')" },
+          { icon = " ", key = "r", desc = "Recent Files", action = ":lua Snacks.dashboard.pick('oldfiles')" },
+          { icon = " ", key = "n", desc = "New File", action = ":ene | startinsert" },
+          { icon = "󰙅 ", key = "e", desc = "Explorer", action = function() Snacks.explorer() end },
+          { icon = " ", key = "G", desc = "Lazygit", action = function() Snacks.lazygit() end },
+          {
+            icon = "󰚩 ",
+            key = "a",
+            desc = "Bonsai Chat",
+            action = function() require('CopilotChat').open({ model = 'bonsai' }) end,
+          },
+          { icon = " ", key = "c", desc = "Config", action = ":lua Snacks.dashboard.pick('files', {cwd = vim.fn.stdpath('config')})" },
+          { icon = "󰒲 ", key = "L", desc = "Lazy", action = ":Lazy" },
+          {
+            icon = " ",
+            key = "M",
+            desc = "Mason",
+            action = function()
+              require('lazy').load({ plugins = { 'nvim-lspconfig' } })
+              vim.cmd('Mason')
+            end,
+          },
+          { icon = " ", key = "q", desc = "Quit", action = ":qa" },
+        },
+      },
+      formats = {
+        file = function(item, ctx)
+          local fname = vim.fn.fnamemodify(item.file, ":~:.")
+          if ctx.width and vim.fn.strchars(fname) > ctx.width then
+            fname = "…" .. vim.fn.strcharpart(fname, vim.fn.strchars(fname) - ctx.width + 1)
+          end
+          local dir, file = fname:match("^(.*/)(.+)$")
+          return dir and { { dir, hl = "dir" }, { file, hl = "file" } } or { { fname, hl = "file" } }
+        end,
+      },
       sections = {
         { section = "header" },
         { section = "keys", gap = 1, padding = 1 },
-        { icon = " ", title = "Recent Files", section = "recent_files", cwd = true, indent = 2, padding = 1 },
         { section = "startup" },
+        { pane = 2, icon = " ", title = "Recent Files", section = "recent_files", cwd = true, limit = 6, indent = 2, padding = 1 },
+        { pane = 2, icon = " ", title = "Projects", section = "projects", limit = 5, indent = 2, padding = 1 },
+        function()
+          if not Snacks.git.get_root() then return {} end
+          local lines = vim.fn.systemlist({ 'git', 'status', '--short', '--branch', '--renames' })
+          if vim.v.shell_error ~= 0 then return {} end
+          local items = { { pane = 2, icon = " ", title = "Git Status", padding = 1 } }
+          local max = 6
+          for i, line in ipairs(lines) do
+            if i > max then
+              table.insert(items, { pane = 2, text = { { ("  … %d more"):format(#lines - max), hl = "comment" } }, indent = 3 })
+              break
+            end
+            local hl = i == 1 and "special" or (line:match("^%?%?") and "comment" or "dir")
+            table.insert(items, { pane = 2, text = { { line, hl = hl } }, indent = 3 })
+          end
+          items[#items].padding = 1
+          return items
+        end,
       },
     },
     input = {},
