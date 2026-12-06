@@ -67,7 +67,7 @@ return {
               table.insert(text, { halves[2], hl = "SnacksDashboardSquare" .. i .. "Light" })
               if i < 6 then table.insert(text, { "   " }) end
             end
-            table.insert(items, { pane = 2, align = "center", text = text, padding = r == 1 and { 0, 1 } or (r == #rows and 1 or 0) })
+            table.insert(items, { pane = 2, align = "center", text = text, padding = r == 1 and { 0, 1 } or (r == #rows and 4 or 0) })
           end
           return items
         end,
