@@ -37,6 +37,7 @@ return {
         },
       },
       formats = {
+        header = { "%s", align = "left" },
         icon = function(item)
           if item.icon == "directory" then
             return { Snacks.dashboard.icon(item.file, "directory")[1], hl = "SnacksDashboardDirIcon", width = 2 }
@@ -63,36 +64,6 @@ return {
         { pane = 2, text = "", padding = 4 },
         { pane = 2, icon = " ", title = "Recent Files", section = "recent_files", cwd = true, limit = 6, indent = 2, padding = 1 },
         { pane = 2, icon = " ", title = "Projects", section = "projects", limit = 5, indent = 2, padding = 1 },
-        function()
-          if not Snacks.git.get_root() then return {} end
-          local lines = vim.fn.systemlist({ 'git', 'status', '--short', '--branch', '--renames' })
-          if vim.v.shell_error ~= 0 then return {} end
-          local items = { { pane = 2, icon = " ", title = "Git Status" } }
-          local max = 6
-          for i, line in ipairs(lines) do
-            if i > max then
-              table.insert(items, { pane = 2, text = { { ("  … %d more"):format(#lines - max), hl = "comment" } }, indent = 3 })
-              break
-            end
-            local text
-            if i == 1 then
-              local branch, remote, tail = line:match("^## (.-)%.%.%.(%S+)(.*)$")
-              text = { { "## ", hl = "SnacksDashboardGitText" }, { branch or line:sub(4), hl = "SnacksDashboardGitBranch" } }
-              if remote then
-                vim.list_extend(text, {
-                  { "...", hl = "SnacksDashboardGitText" },
-                  { remote, hl = "SnacksDashboardGitRemote" },
-                  { tail, hl = "SnacksDashboardGitText" },
-                })
-              end
-            else
-              text = { { line:sub(1, 2), hl = "SnacksDashboardGitCode" }, { line:sub(3), hl = "SnacksDashboardGitText" } }
-            end
-            table.insert(items, { pane = 2, text = text, indent = 3 })
-          end
-          items[#items].padding = 1
-          return items
-        end,
       },
     },
     input = {},

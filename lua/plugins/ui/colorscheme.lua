@@ -10,10 +10,6 @@ local dashboard_colors = {
   SnacksDashboardFile = { fg = "#65bcff" },
   SnacksDashboardFooter = { fg = "#65bcff" },
   SnacksDashboardSpecial = { fg = "#fca7ea" },
-  SnacksDashboardGitText = { fg = "#c8d3f5" },
-  SnacksDashboardGitBranch = { fg = "#c3e88d" },
-  SnacksDashboardGitRemote = { fg = "#ff757f" },
-  SnacksDashboardGitCode = { fg = "#ff757f" },
 }
 
 -- Two shades per square, left to right: red, green, yellow, blue, purple, cyan
