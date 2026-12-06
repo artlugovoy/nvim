@@ -5,6 +5,10 @@ return {
   opts = {
     dashboard = {
       preset = {
+        header = [[
+█▄  █ █▀▀▀▀ ▄▀▀▀▄ █   █ ▀█▀ █▄ ▄█
+█ █ █ █▀▀▀  █   █ █   █  █  █ ▀ █
+█  ▀█ █▄▄▄▄ ▀▄▄▄▀  ▀▄▀  ▄█▄ █   █]],
         keys = {
           { icon = " ", key = "f", desc = "Find File", action = ":lua Snacks.dashboard.pick('files')" },
           { icon = " ", key = "g", desc = "Find Text", action = ":lua Snacks.dashboard.pick('live_grep')" },
@@ -53,24 +57,10 @@ return {
       },
       sections = {
         { section = "header" },
-        { section = "keys", gap = 1, padding = 1 },
+        { section = "keys", padding = 1 },
         { section = "startup" },
-        function()
-          -- Pixel squares from look.png: left half dark shade, right half light shade
-          local rows = { { "▀ █", "█ ▀" }, { "██ ", " ██" }, { "▄ █", "█ ▄" } }
-          local items = {}
-          for r, halves in ipairs(rows) do
-            local text = {}
-            for i = 1, 6 do
-              table.insert(text, { halves[1], hl = "SnacksDashboardSquare" .. i .. "Dark" })
-              table.insert(text, { " " })
-              table.insert(text, { halves[2], hl = "SnacksDashboardSquare" .. i .. "Light" })
-              if i < 6 then table.insert(text, { "   " }) end
-            end
-            table.insert(items, { pane = 2, align = "center", text = text, padding = r == 1 and { 0, 1 } or (r == #rows and 4 or 0) })
-          end
-          return items
-        end,
+        -- Keeps "Recent Files" level with the first shortcut on the left
+        { pane = 2, text = "", padding = 4 },
         { pane = 2, icon = " ", title = "Recent Files", section = "recent_files", cwd = true, limit = 6, indent = 2, padding = 1 },
         { pane = 2, icon = " ", title = "Projects", section = "projects", limit = 5, indent = 2, padding = 1 },
         function()
